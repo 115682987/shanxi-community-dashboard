@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110d" />
+    <meta
+      name="description"
+      content="晋阳云栖里社区数字孪生大屏，包含 3D 小区、GIS 锚点、楼栋资产和去化看板。"
+    />
+    <title>晋阳云栖里 · 社区数字孪生大屏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="screen-shell">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <i data-lucide="building-2"></i>
+            </div>
+            <div class="brand-copy">
+              <p class="eyebrow">SHANXI COMMUNITY / DIGITAL TWIN</p>
+              <h1>晋阳云栖里</h1>
+            </div>
+            <span class="demo-badge">虚构演示</span>
+          </div>
+
+          <div class="topbar-center">
+            <span class="location-pin"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+            <span>山西 · 太原（示意）</span>
+            <span class="anchor-state"><span class="status-dot"></span>GIS 已锚定</span>
+          </div>
+
+          <div class="topbar-right">
+            <div class="clock" aria-live="polite">
+              <span id="clock-date">2026.11.27</span>
+              <strong id="clock-time">00:00:00</strong>
+            </div>
+            <button class="icon-button" id="fullscreen-button" type="button" aria-label="进入全屏">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-grid">
+          <aside class="rail rail-left" aria-label="社区经营概览">
+            <section class="rail-section overview-section">
+              <div class="section-heading">
+                <span class="section-index">01</span>
+                <div>
+                  <p class="section-kicker">COMMUNITY PULSE</p>
+                  <h2>社区经营概览</h2>
+                </div>
+              </div>
+
+              <div class="primary-metric">
+                <div>
+                  <span class="metric-label">住宅总户数</span>
+                  <strong id="total-units">1,286</strong>
+                  <span class="metric-unit">户</span>
+                </div>
+                <div class="metric-side">
+                  <span>去化率</span>
+                  <strong id="sell-through">78.3%</strong>
+                </div>
+              </div>
+
+              <div class="metric-strip">
+                <div>
+                  <span>已售</span>
+                  <strong id="sold-units">1,007</strong>
+                  <small>户</small>
+                </div>
+                <div>
+                  <span>可售</span>
+                  <strong id="available-units">279</strong>
+                  <small>户</small>
+                </div>
+                <div>
+                  <span>楼栋</span>
+                  <strong>10</strong>
+                  <small>栋</small>
+                </div>
+              </div>
+            </section>
+
+            <section class="rail-section chart-section">
+              <div class="section-heading compact">
+                <div>
+                  <p class="section-kicker">SALES MOMENTUM</p>
+                  <h2>近 6 月去化</h2>
+                </div>
+                <span class="section-note">套 / 月</span>
+              </div>
+              <div class="trend-chart" id="trend-chart" aria-label="近六个月成交套数柱状图"></div>
+              <div class="trend-caption">
+                <span>月度成交</span>
+                <strong>+12.4%</strong>
+                <span>环比</span>
+              </div>
+            </section>
+
+            <section class="rail-section space-section">
+              <div class="section-heading compact">
+                <div>
+                  <p class="section-kicker">SPACE INDEX</p>
+                  <h2>空间指标</h2>
+                </div>
+              </div>
+              <dl class="space-list">
+                <div>
+                  <dt><i data-lucide="leaf" aria-hidden="true"></i>绿化率</dt>
+                  <dd>38.6%</dd>
+                </div>
+                <div>
+                  <dt><i data-lucide="square-parking" aria-hidden="true"></i>地下车位</dt>
+                  <dd>1,442 <small>个</small></dd>
+                </div>
+                <div>
+                  <dt><i data-lucide="scan-line" aria-hidden="true"></i>地块面积</dt>
+                  <dd>8.65 <small>万㎡</small></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="rail-footer-note">
+              <span class="status-dot"></span>
+              <span>数据为虚构演示，不构成销售信息</span>
+            </section>
+          </aside>
+
+          <section class="stage" aria-label="社区三维模型">
+            <div class="stage-grid" id="scene-container"></div>
+
+            <div class="stage-topline">
+              <div class="anchor-card">
+                <span class="anchor-icon"><i data-lucide="crosshair" aria-hidden="true"></i></span>
+                <div>
+                  <span class="anchor-label">MODEL ANCHOR / WGS84</span>
+                  <strong>37.8706° N&nbsp;&nbsp;112.5489° E</strong>
+                </div>
+              </div>
+              <div class="stage-actions">
+                <button
+                  class="icon-button"
+                  id="layer-greenery"
+                  type="button"
+                  aria-label="切换绿化图层"
+                  aria-pressed="true"
+                  data-tooltip="绿化图层"
+                >
+                  <i data-lucide="trees" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="icon-button"
+                  id="layer-parking"
+                  type="button"
+                  aria-label="切换停车图层"
+                  aria-pressed="true"
+                  data-tooltip="停车图层"
+                >
+                  <i data-lucide="car-front" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="icon-button"
+                  id="reset-camera"
+                  type="button"
+                  aria-label="复位镜头"
+                  data-tooltip="复位镜头"
+                >
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-corner stage-corner-left" aria-hidden="true">
+              <span>31°</span>
+              <span>东经 112.5489</span>
+            </div>
+            <div class="stage-corner stage-corner-right" aria-hidden="true">
+              <span>37°</span>
+              <span>北纬 37.8706</span>
+            </div>
+
+            <div class="compass" aria-hidden="true">
+              <span class="compass-n">N</span>
+              <span class="compass-line"></span>
+              <span class="compass-e">E</span>
+            </div>
+
+            <div class="stage-controls">
+              <div class="segmented-control" role="group" aria-label="镜头预设">
+                <button class="segment is-active" type="button" data-view="overview">
+                  <i data-lucide="move-3d" aria-hidden="true"></i>总览
+                </button>
+                <button class="segment" type="button" data-view="garden">
+                  <i data-lucide="trees" aria-hidden="true"></i>园林
+                </button>
+                <button class="segment" type="button" data-view="sales">
+                  <i data-lucide="building-2" aria-hidden="true"></i>楼栋
+                </button>
+              </div>
+              <button class="mode-button" id="mode-toggle" type="button" aria-label="切换日景夜景">
+                <i data-lucide="moon" aria-hidden="true"></i>
+                <span>夜景</span>
+              </button>
+            </div>
+
+            <div class="stage-footline">
+              <div class="stage-legend">
+                <span><i class="legend-dot dot-residential"></i>住宅</span>
+                <span><i class="legend-dot dot-landscape"></i>园林</span>
+                <span><i class="legend-dot dot-water"></i>水景</span>
+              </div>
+              <span class="interaction-hint">拖动旋转 · 滚轮缩放 · 点击楼栋</span>
+            </div>
+
+            <aside class="building-detail" id="building-detail" aria-live="polite" hidden>
+              <button class="detail-close" id="detail-close" type="button" aria-label="关闭楼栋详情">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+              <p class="section-kicker">BUILDING FOCUS</p>
+              <div class="detail-title-row">
+                <h2 id="detail-name">C2 · 观澜</h2>
+                <span class="detail-status" id="detail-status">在售</span>
+              </div>
+              <div class="detail-coordinate" id="detail-coordinate">LOCAL X +12.40 / Z -1.20</div>
+              <div class="detail-metrics">
+                <div><span>产品</span><strong id="detail-type">高层住宅</strong></div>
+                <div><span>楼层</span><strong id="detail-floors">22F</strong></div>
+                <div><span>户数</span><strong id="detail-units">118</strong></div>
+                <div><span>去化</span><strong id="detail-rate">78.0%</strong></div>
+              </div>
+              <div class="detail-progress">
+                <div class="detail-progress-head">
+                  <span>已售 <strong id="detail-sold">92</strong> 户</span>
+                  <span>剩余 <strong id="detail-available">26</strong> 户</span>
+                </div>
+                <div class="progress-track">
+                  <span id="detail-progress-bar"></span>
+                </div>
+              </div>
+            </aside>
+          </section>
+
+          <aside class="rail rail-right" aria-label="楼栋资产">
+            <section class="rail-section sell-section">
+              <div class="section-heading">
+                <span class="section-index">02</span>
+                <div>
+                  <p class="section-kicker">ASSET LIQUIDITY</p>
+                  <h2>楼栋去化</h2>
+                </div>
+              </div>
+              <div class="sell-summary">
+                <div class="ring-wrap" aria-label="总体去化率 78.3%">
+                  <svg viewBox="0 0 120 120" role="img" aria-label="总体去化率 78.3%">
+                    <circle class="ring-track" cx="60" cy="60" r="46"></circle>
+                    <circle class="ring-value" id="ring-value" cx="60" cy="60" r="46"></circle>
+                  </svg>
+                  <div class="ring-copy">
+                    <strong id="ring-rate">78.3%</strong>
+                    <span>总去化</span>
+                  </div>
+                </div>
+                <div class="sell-breakdown">
+                  <div><span class="swatch swatch-sold"></span><span>已售</span><strong>1,007</strong></div>
+                  <div><span class="swatch swatch-open"></span><span>可售</span><strong>279</strong></div>
+                  <div><span class="swatch swatch-lock"></span><span>锁定</span><strong>36</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="rail-section building-section">
+              <div class="section-heading compact">
+                <div>
+                  <p class="section-kicker">BUILDING STACK</p>
+                  <h2>楼栋列表</h2>
+                </div>
+                <span class="section-note">点击定位</span>
+              </div>
+              <div class="building-list" id="building-list"></div>
+            </section>
+
+            <section class="rail-section system-section">
+              <div class="section-heading compact">
+                <div>
+                  <p class="section-kicker">SYSTEM</p>
+                  <h2>场景状态</h2>
+                </div>
+              </div>
+              <div class="system-list">
+                <div>
+                  <i data-lucide="box" aria-hidden="true"></i>
+                  <span>模型坐标</span>
+                  <strong>局部米制</strong>
+                </div>
+                <div>
+                  <i data-lucide="layers-3" aria-hidden="true"></i>
+                  <span>渲染层</span>
+                  <strong>WebGL / PBR</strong>
+                </div>
+                <div>
+                  <i data-lucide="activity" aria-hidden="true"></i>
+                  <span>数据状态</span>
+                  <strong class="live-text"><span class="status-dot"></span>演示</strong>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </main>
+
+        <footer class="screen-footer">
+          <div>
+            <span>晋阳云栖里 · 社区数字孪生驾驶舱</span>
+            <span class="footer-separator">/</span>
+            <span>MODEL-SPACE: LOCAL METERS</span>
+          </div>
+          <div>
+            <span>坐标基准 WGS84</span>
+            <span class="footer-separator">/</span>
+            <span>更新于 <time id="last-updated">--:--:--</time></span>
+          </div>
+        </footer>
+      </div>
+
+      <div class="monitor-modal" id="monitor-modal" hidden>
+        <button
+          class="monitor-backdrop"
+          type="button"
+          data-close-monitor
+          aria-label="关闭视频监控"
+        ></button>
+        <section
+          class="monitor-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="monitor-title"
+        >
+          <header class="monitor-header">
+            <div class="monitor-heading">
+              <p class="section-kicker">BUILDING CAMERA / SIMULATION</p>
+              <h2 id="monitor-title">C2 · 观澜 · 主入口监控</h2>
+            </div>
+            <div class="monitor-head-actions">
+              <span class="monitor-simulation">3D 模拟画面</span>
+              <button class="icon-button" id="monitor-close" type="button" aria-label="关闭监控弹窗">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </div>
+          </header>
+
+          <div class="monitor-screen">
+            <canvas id="monitor-canvas" aria-label="当前楼栋的模拟监控画面"></canvas>
+            <div class="monitor-hud monitor-hud-top">
+              <span class="monitor-live"><i></i>LIVE</span>
+              <span id="monitor-time">2026.11.27&nbsp;&nbsp;00:00:00</span>
+            </div>
+            <div class="monitor-hud monitor-hud-bottom">
+              <span id="monitor-camera-id">CAM-C2-01</span>
+              <span>山西 · 太原（示意）</span>
+            </div>
+            <span class="monitor-reticle monitor-reticle-left" aria-hidden="true"></span>
+            <span class="monitor-reticle monitor-reticle-right" aria-hidden="true"></span>
+            <span class="monitor-scan" aria-hidden="true"></span>
+          </div>
+
+          <footer class="monitor-footer">
+            <div class="monitor-camera-tabs" role="group" aria-label="监控机位">
+              <button class="monitor-camera-tab is-active" type="button" data-camera-view="entrance">
+                主入口
+              </button>
+              <button class="monitor-camera-tab" type="button" data-camera-view="lobby">
+                单元大堂
+              </button>
+              <button class="monitor-camera-tab" type="button" data-camera-view="perimeter">
+                园区侧门
+              </button>
+            </div>
+            <span class="monitor-channel" id="monitor-channel">CH-01 / ENTRANCE</span>
+          </footer>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
