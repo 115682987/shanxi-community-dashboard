@@ -1,0 +1,17 @@
+{
+  "project": "晋阳云栖里（虚构演示）",
+  "coordinateReferenceSystem": "WGS84",
+  "anchor": {
+    "latitude": 37.8706,
+    "longitude": 112.5489,
+    "elevationMeters": 0,
+    "headingDegrees": 0
+  },
+  "model": {
+    "upAxis": "Y",
+    "horizontalUnit": "meter",
+    "forwardAxis": "-Z",
+    "origin": "community-center"
+  },
+  "notice": "坐标仅用于视觉演示，正式项目必须替换为真实测绘基准和控制点。"
+}
